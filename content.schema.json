@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/trade-site-template/content.schema.json",
+  "title": "Trade site content contract",
+  "type": "object",
+  "required": ["businessName", "phone", "address", "niche", "services", "hours", "licenseNumber", "serviceArea"],
+  "properties": {
+    "businessName": { "type": "string" },
+    "phone": { "type": "string", "description": "Display + tel: href format, e.g. '(555) 867-5309'" },
+    "email": { "type": "string" },
+    "address": {
+      "type": "object",
+      "required": ["street", "city", "state", "zip"],
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "zip": { "type": "string" }
+      }
+    },
+    "niche": {
+      "type": "string",
+      "enum": ["plumbing", "hvac", "electrician", "auto-repair", "contractor", "generic"]
+    },
+    "tagline": { "type": "string" },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "icon": { "type": "string", "description": "tabler icon name, e.g. 'tabler:droplet'" }
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["author", "rating", "text"],
+        "properties": {
+          "author": { "type": "string" },
+          "rating": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "text": { "type": "string" },
+          "source": { "type": "string", "description": "e.g. 'Google', 'Yelp'" }
+        }
+      }
+    },
+    "hours": {
+      "type": "object",
+      "description": "Keys are day names, values are hour strings or 'Closed'",
+      "additionalProperties": { "type": "string" }
+    },
+    "licenseNumber": { "type": "string" },
+    "serviceArea": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "City/region names served"
+    },
+    "sectionOverrides": {
+      "type": "object",
+      "description": "Partial override of the niche's default SectionFlags (src/config/niches.ts)",
+      "properties": {
+        "emergency247": { "enum": [false, "topbar", "topbar+hero"] },
+        "bookingWidget": { "type": "boolean" },
+        "processSteps": { "enum": [false, "optional", true] },
+        "maintenancePlans": { "type": "boolean" },
+        "seasonalSpecials": { "type": "boolean" },
+        "coupons": { "type": "boolean" },
+        "brandLogos": { "type": ["boolean", "string"] },
+        "financing": { "enum": [false, "optional", true] },
+        "resCommSplit": { "type": "boolean" },
+        "galleryType": {
+          "enum": ["before-after", "install-brands", "job-photos", "shop-photos", "portfolio-by-type", "generic"]
+        },
+        "serviceAreaMap": { "type": "boolean" },
+        "trustBadges": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "signatureElementNotes": {
+      "type": "string",
+      "description": "Optional freeform notes for the per-client Claude Code session on the one signature interactive element to build"
+    },
+    "socials": {
+      "type": "object",
+      "properties": {
+        "facebook": { "type": "string" },
+        "instagram": { "type": "string" },
+        "yelp": { "type": "string" },
+        "google": { "type": "string" }
+      }
+    }
+  }
+}

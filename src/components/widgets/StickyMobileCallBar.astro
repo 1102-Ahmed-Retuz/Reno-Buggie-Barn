@@ -1,0 +1,19 @@
+---
+// Always-on fixed bottom bar, mobile only — the single highest-intent CTA on a trade site.
+export interface Props {
+  phone: string;
+  quoteHref?: string;
+}
+
+const { phone, quoteHref = '#quote' } = Astro.props;
+const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
+---
+
+<div
+  class="md:hidden fixed bottom-0 inset-x-0 z-50 grid grid-cols-2 bg-primary text-white shadow-[0_-2px_10px_rgba(0,0,0,0.15)]"
+>
+  <a href={telHref} class="flex items-center justify-center gap-2 py-3.5 font-semibold border-r border-white/20">
+    Call Now
+  </a>
+  <a href={quoteHref} class="flex items-center justify-center gap-2 py-3.5 font-semibold"> Get a Quote </a>
+</div>

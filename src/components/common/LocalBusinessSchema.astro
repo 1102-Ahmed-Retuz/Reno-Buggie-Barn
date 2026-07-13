@@ -1,0 +1,54 @@
+---
+import content from '../../../content.json';
+
+const niceTypeByNiche: Record<string, string> = {
+  plumbing: 'Plumber',
+  hvac: 'HVACBusiness',
+  electrician: 'Electrician',
+  'auto-repair': 'AutoRepair',
+  contractor: 'GeneralContractor',
+  generic: 'LocalBusiness',
+};
+
+// "7:00 AM" -> "07:00" (schema.org opens/closes wants 24h ISO time, not display format)
+function to24Hour(time: string): string | null {
+  const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(time.trim());
+  if (!match) return null;
+  let [, hourStr, minute, meridiem] = match;
+  let hour = parseInt(hourStr, 10) % 12;
+  if (meridiem.toUpperCase() === 'PM') hour += 12;
+  return `${String(hour).padStart(2, '0')}:${minute}`;
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': niceTypeByNiche[content.niche] ?? 'LocalBusiness',
+  name: content.businessName,
+  telephone: content.phone,
+  ...(content.email ? { email: content.email } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: content.address.street,
+    addressLocality: content.address.city,
+    addressRegion: content.address.state,
+    postalCode: content.address.zip,
+  },
+  areaServed: content.serviceArea,
+  openingHoursSpecification: Object.entries(content.hours)
+    .map(([day, hours]) => {
+      const [opensRaw, closesRaw] = hours.split(' - ').map((s) => s.trim());
+      const opens = opensRaw ? to24Hour(opensRaw) : null;
+      const closes = closesRaw ? to24Hour(closesRaw) : null;
+      if (!opens || !closes) return null; // "Closed" / "Emergency calls only" — no structured hours to report
+      return {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: day,
+        opens,
+        closes,
+      };
+    })
+    .filter(Boolean),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />

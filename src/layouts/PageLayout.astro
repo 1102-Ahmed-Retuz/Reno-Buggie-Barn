@@ -1,0 +1,45 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import Header from '~/components/widgets/Header.astro';
+import Footer from '~/components/widgets/Footer.astro';
+import EmergencyBanner from '~/components/widgets/EmergencyBanner.astro';
+import StickyMobileCallBar from '~/components/widgets/StickyMobileCallBar.astro';
+
+import { headerData, footerData } from '~/navigation';
+import content from '../../content.json';
+import { resolveSectionFlags, type Niche } from '~/config/niches';
+
+import type { MetaData } from '~/types';
+
+export interface Props {
+  metadata?: MetaData;
+}
+
+const { metadata } = Astro.props;
+
+const flags = resolveSectionFlags(content.niche as Niche, content.sectionOverrides);
+const showTopBanner = flags.emergency247 === 'topbar' || flags.emergency247 === 'topbar+hero';
+---
+
+<Layout metadata={metadata}>
+  <slot name="announcement">
+    {showTopBanner && <EmergencyBanner phone={content.phone} />}
+  </slot>
+  <slot name="header">
+    <Header
+      {...headerData}
+      isSticky
+      showToggleTheme
+      actions={[
+        { variant: 'primary', text: `Call ${content.phone}`, href: `tel:${content.phone.replace(/[^\d+]/g, '')}` },
+      ]}
+    />
+  </slot>
+  <main>
+    <slot />
+  </main>
+  <slot name="footer">
+    <Footer {...footerData} />
+  </slot>
+  <StickyMobileCallBar phone={content.phone} />
+</Layout>

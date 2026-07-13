@@ -1,0 +1,157 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import TrustBadges from '~/components/widgets/TrustBadges.astro';
+import QuoteForm from '~/components/widgets/QuoteForm.astro';
+
+import content from '../../content.json';
+import { resolveSectionFlags, type Niche } from '~/config/niches';
+
+const flags = resolveSectionFlags(content.niche as Niche, content.sectionOverrides);
+const telHref = `tel:${content.phone.replace(/[^\d+]/g, '')}`;
+
+const metadata = {
+  title: content.businessName,
+  ignoreTitleTemplate: true,
+  description: content.tagline,
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero: phone + CTA, always-on ****************** -->
+  <Hero
+    actions={[
+      { variant: 'primary', text: `Call Now: ${content.phone}`, href: telHref, icon: 'tabler:phone' },
+      { variant: 'secondary', text: 'Get a Free Quote', href: '#quote' },
+    ]}
+  >
+    <Fragment slot="title">{content.businessName}</Fragment>
+    <Fragment slot="subtitle">{content.tagline}</Fragment>
+  </Hero>
+
+  <TrustBadges badges={flags.trustBadges} licenseNumber={content.licenseNumber} />
+
+  {
+    flags.brandLogos === 'trane-carrier' && (
+      <p class="text-center text-sm text-subtle pb-6">Servicing Trane, Carrier &amp; all major brands</p>
+    )
+  }
+  {
+    flags.brandLogos === 'makes-serviced' && (
+      <p class="text-center text-sm text-subtle pb-6">All makes and models serviced</p>
+    )
+  }
+
+  <!-- Services grid, always-on ****************** -->
+  <Features
+    id="services"
+    tagline="What We Do"
+    title="Our Services"
+    columns={3}
+    items={content.services.map((s) => ({ title: s.name, description: s.description, icon: s.icon }))}
+  />
+
+  {
+    flags.processSteps && (
+      <Steps
+        title="How It Works"
+        items={[
+          { title: '1. Call or Request a Quote', description: 'Tell us what you need — we respond fast.' },
+          { title: '2. We Diagnose & Quote', description: 'Upfront pricing before any work begins.' },
+          { title: '3. We Get It Done', description: 'Licensed, insured techs do it right the first time.' },
+        ]}
+      />
+    )
+  }
+
+  {
+    (flags.financing === true || flags.financing === 'optional') && (
+      <CallToAction actions={[{ variant: 'primary', text: 'Ask About Financing', href: '#quote' }]}>
+        <Fragment slot="title">Financing Available</Fragment>
+        <Fragment slot="subtitle">Flexible payment plans for larger jobs — ask us for details.</Fragment>
+      </CallToAction>
+    )
+  }
+
+  {
+    flags.maintenancePlans && (
+      <CallToAction actions={[{ variant: 'primary', text: 'View Maintenance Plans', href: '#quote' }]}>
+        <Fragment slot="title">Maintenance Plans</Fragment>
+        <Fragment slot="subtitle">Seasonal tune-ups that catch problems before they become breakdowns.</Fragment>
+      </CallToAction>
+    )
+  }
+
+  {
+    flags.seasonalSpecials && (
+      <CallToAction actions={[{ variant: 'primary', text: 'See Current Specials', href: '#quote' }]}>
+        <Fragment slot="title">Seasonal Specials</Fragment>
+        <Fragment slot="subtitle">Limited-time offers on seasonal tune-ups and installs.</Fragment>
+      </CallToAction>
+    )
+  }
+
+  {
+    flags.coupons && (
+      <CallToAction actions={[{ variant: 'primary', text: 'View Coupons', href: '#quote' }]}>
+        <Fragment slot="title">Current Coupons</Fragment>
+        <Fragment slot="subtitle">Ask about our current promotions when you call.</Fragment>
+      </CallToAction>
+    )
+  }
+
+  {
+    flags.bookingWidget && (
+      <CallToAction actions={[{ variant: 'primary', text: 'Book an Appointment', href: '#quote' }]}>
+        <Fragment slot="title">Book Online</Fragment>
+        <Fragment slot="subtitle">Schedule your appointment in a few clicks.</Fragment>
+      </CallToAction>
+    )
+  }
+
+  {
+    flags.resCommSplit && (
+      <Features
+        tagline="Who We Serve"
+        title="Residential & Commercial"
+        columns={2}
+        items={[
+          { title: 'Residential', description: 'Homes, apartments, and rental properties.', icon: 'tabler:home' },
+          { title: 'Commercial', description: 'Offices, retail, and industrial facilities.', icon: 'tabler:building' },
+        ]}
+      />
+    )
+  }
+
+  <!-- Testimonials, always-on ****************** -->
+  <Testimonials
+    id="reviews"
+    tagline="Reviews"
+    title="What Our Customers Say"
+    testimonials={content.reviews.map((r) => ({
+      name: r.author,
+      job: r.source,
+      testimonial: r.text,
+    }))}
+  />
+
+  {
+    flags.serviceAreaMap && (
+      <Features
+        id="service-area"
+        tagline="Where We Work"
+        title="Proudly Serving"
+        columns={3}
+        items={content.serviceArea.map((area) => ({ title: area, icon: 'tabler:map-pin' }))}
+      />
+    )
+  }
+
+  <!-- Quote form, always-on ****************** -->
+  <QuoteForm id="quote" title="Get a Free Quote" subtitle="Call, or send us a message — we respond fast." />
+</Layout>

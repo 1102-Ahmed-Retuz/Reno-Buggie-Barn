@@ -1,0 +1,17 @@
+---
+// Renders when a niche's `emergency247` flag is 'topbar' or 'topbar+hero' (src/config/niches.ts).
+export interface Props {
+  phone: string;
+  message?: string;
+}
+
+const { phone, message = '24/7 Emergency Service Available' } = Astro.props;
+const telHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
+---
+
+<div
+  class="text-sm bg-secondary text-white dark:bg-slate-900 flex gap-2 items-center justify-center overflow-hidden px-3 py-2 relative text-ellipsis whitespace-nowrap"
+>
+  <span class="font-semibold">{message}</span>
+  <a href={telHref} class="underline font-bold">{phone}</a>
+</div>

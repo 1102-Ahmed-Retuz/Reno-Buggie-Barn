@@ -1,0 +1,35 @@
+/*
+ * Auto-repair — industrial grey + wrench-orange. Dark background by default
+ * (garage/shop aesthetic); `.dark[data-niche="auto-repair"]` goes darker still
+ * for the explicit dark-mode toggle.
+ * Applied when <html data-niche="auto-repair">, set from content.json's `niche` field.
+ */
+@import '@fontsource-variable/oswald';
+
+:root[data-niche='auto-repair'] {
+  --aw-font-sans: 'Inter Variable';
+  --aw-font-serif: 'Inter Variable';
+  --aw-font-heading: 'Oswald Variable';
+
+  --aw-color-primary: #e4622b; /* wrench orange */
+  --aw-color-secondary: #b84a1d; /* burnt orange */
+  --aw-color-accent: #8a9099; /* industrial grey */
+
+  --aw-color-text-heading: #ffffff;
+  --aw-color-text-default: #e8e6e3;
+  --aw-color-text-muted: rgb(232 230 227 / 66%);
+  --aw-color-bg-page: #1b1d1f;
+
+  --aw-color-bg-page-dark: #101112;
+}
+
+.dark[data-niche='auto-repair'] {
+  --aw-color-primary: #ef7c4a;
+  --aw-color-secondary: #d3602c;
+  --aw-color-accent: #9aa0a9;
+
+  --aw-color-text-heading: #ffffff;
+  --aw-color-text-default: #e8e6e3;
+  --aw-color-text-muted: rgb(232 230 227 / 66%);
+  --aw-color-bg-page: #101112;
+}

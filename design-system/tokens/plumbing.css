@@ -1,0 +1,33 @@
+/*
+ * Plumbing — copper + water-blue.
+ * Applied when <html data-niche="plumbing">, set from content.json's `niche` field.
+ */
+@import '@fontsource-variable/libre-franklin';
+
+:root[data-niche='plumbing'] {
+  --aw-font-sans: 'Inter Variable';
+  --aw-font-serif: 'Inter Variable';
+  --aw-font-heading: 'Libre Franklin Variable';
+
+  --aw-color-primary: #0f6fb0; /* water blue */
+  --aw-color-secondary: #0b5488; /* deep blue */
+  --aw-color-accent: #c17a3d; /* copper */
+
+  --aw-color-text-heading: #12202b;
+  --aw-color-text-default: #1e2c36;
+  --aw-color-text-muted: rgb(30 44 54 / 66%);
+  --aw-color-bg-page: #fbfaf8;
+
+  --aw-color-bg-page-dark: #0b141b;
+}
+
+.dark[data-niche='plumbing'] {
+  --aw-color-primary: #2f8fd0;
+  --aw-color-secondary: #1c6db0;
+  --aw-color-accent: #d69361;
+
+  --aw-color-text-heading: #f2f5f7;
+  --aw-color-text-default: #dbe4ea;
+  --aw-color-text-muted: rgb(219 228 234 / 66%);
+  --aw-color-bg-page: #0b141b;
+}

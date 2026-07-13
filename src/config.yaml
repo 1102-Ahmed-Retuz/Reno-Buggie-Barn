@@ -1,0 +1,43 @@
+site:
+  name: Business Name
+  site: 'https://example.com'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata — per-page titles/descriptions are set from content.json;
+# these are the fallback if a page doesn't override them.
+metadata:
+  title:
+    default: Business Name
+    template: '%s — Business Name'
+  description: 'Licensed, insured local service — call for a free quote.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Business Name
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # or "G-XXXXXXXXXX"
+
+ui:
+  theme: 'system' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

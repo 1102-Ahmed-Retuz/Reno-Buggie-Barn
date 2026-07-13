@@ -1,0 +1,83 @@
+{
+  "$schema": "./content.schema.json",
+  "businessName": "Reliable Rooter Plumbing",
+  "phone": "(555) 867-5309",
+  "email": "hello@reliablerooter.example",
+  "address": {
+    "street": "1420 Industrial Pkwy",
+    "city": "Springfield",
+    "state": "OH",
+    "zip": "45501"
+  },
+  "niche": "plumbing",
+  "tagline": "Springfield's 24/7 emergency plumber — licensed, insured, on time.",
+  "services": [
+    {
+      "name": "Emergency Leak Repair",
+      "description": "Burst pipe or active leak? We're on call 24/7 and typically on-site within the hour.",
+      "icon": "tabler:droplet"
+    },
+    {
+      "name": "Drain Cleaning",
+      "description": "Camera-inspected drain and sewer cleaning that clears clogs at the source, not just the symptom.",
+      "icon": "tabler:filter"
+    },
+    {
+      "name": "Water Heater Install & Repair",
+      "description": "Tank and tankless service, same-day quotes on replacements.",
+      "icon": "tabler:flame"
+    },
+    {
+      "name": "Repiping",
+      "description": "Whole-home repiping for aging galvanized or polybutylene systems.",
+      "icon": "tabler:pipeline"
+    },
+    {
+      "name": "Fixture Installation",
+      "description": "Faucets, toilets, garbage disposals — installed and warrantied.",
+      "icon": "tabler:tool"
+    },
+    {
+      "name": "Sump Pump Service",
+      "description": "Install, repair, and battery-backup service to keep basements dry.",
+      "icon": "tabler:droplet-filled"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Marcus T.",
+      "rating": 5,
+      "text": "Came out at 11pm for a burst pipe and had it fixed before midnight. Fair price too.",
+      "source": "Google"
+    },
+    {
+      "author": "Dana R.",
+      "rating": 5,
+      "text": "Cleared a sewer line clog that two other companies couldn't figure out. Showed me the camera footage and everything.",
+      "source": "Google"
+    },
+    {
+      "author": "Priya S.",
+      "rating": 5,
+      "text": "Replaced our water heater same day after ours failed. Professional and cleaned up after themselves.",
+      "source": "Yelp"
+    }
+  ],
+  "hours": {
+    "Monday": "7:00 AM - 7:00 PM",
+    "Tuesday": "7:00 AM - 7:00 PM",
+    "Wednesday": "7:00 AM - 7:00 PM",
+    "Thursday": "7:00 AM - 7:00 PM",
+    "Friday": "7:00 AM - 7:00 PM",
+    "Saturday": "8:00 AM - 5:00 PM",
+    "Sunday": "Emergency calls only"
+  },
+  "licenseNumber": "OH-PL-48213",
+  "serviceArea": ["Springfield", "Clark County", "Enon", "Tremont City", "New Carlisle"],
+  "sectionOverrides": {},
+  "signatureElementNotes": "Consider an interactive before/after slider for the gallery section (galleryType: before-after).",
+  "socials": {
+    "facebook": "https://facebook.com/example",
+    "google": "https://g.page/example"
+  }
+}
